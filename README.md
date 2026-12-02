@@ -297,13 +297,18 @@ cd Muse-Desk
 
 > Do not use `setup/` on Linux or macOS. That folder is Windows only. Use `scripts/unix/install.sh` below.
 
-1. Make the installer executable:
+1. Make the installer executable — **this step is required:**
    ```bash
    chmod +x scripts/unix/install.sh
    ```
+   GitHub clone does not keep the executable permission, so without this step you will get `command not found`.
 2. Run the installer with your Muse public key:
    ```bash
-   ./scripts/unix/install.sh --public-key "ssh-ed25519 AAAA... your-key-here"
+   sudo ./scripts/unix/install.sh --public-key "ssh-ed25519 AAAA... your-key-here"
+   ```
+   If you still get `command not found`, run it with bash instead — this works even without executable permission:
+   ```bash
+   sudo bash scripts/unix/install.sh --public-key "ssh-ed25519 AAAA... your-key-here"
    ```
    - Get the key first: see [Where do I get the Muse public key?](#-where-do-i-get-the-muse-public-key)
    - Ask Muse in chat: *"What is your SSH public key?"*
@@ -325,6 +330,13 @@ cd Muse-Desk
 - Workspace: `/home/muse-agent/muse-workspace`
 
 #### ❗ Common errors — Linux
+
+- **"sudo: ./install.sh: command not found" / "sudo: ./scripts/unix/install.sh: command not found"**
+  - Cause: The file is there, but it is not executable. GitHub clone loses the executable permission.
+  - Fix: Run `chmod +x scripts/unix/install.sh` first, then run the installer again. Or run it with bash, which does not need executable permission:
+    ```bash
+    sudo bash scripts/unix/install.sh --public-key "ssh-ed25519 AAAA... your-key-here"
+    ```
 
 - **"Permission denied" when running `install.sh`**
   - Cause: The script is not executable, or sudo was not used.
@@ -390,6 +402,34 @@ tailscale status
 
 ---
 
+### 🐉 Kali Linux — tested, works
+
+Tested on Kali rolling, 2026-12-03. Install works end-to-end, SSH as `muse-agent` works.
+
+**Install on Kali:**
+```bash
+git clone https://github.com/0x0Abdullah/Muse-Desk.git
+cd Muse-Desk
+chmod +x scripts/unix/install.sh
+sudo ./scripts/unix/install.sh --public-key "ssh-ed25519 AAAA... your-key-here"
+sudo tailscale up
+tailscale ip
+```
+
+**Kali notes:**
+- **"command not found" for `install.sh`:** GitHub clone loses executable permission. Run `chmod +x scripts/unix/install.sh` first. Or run `sudo bash scripts/unix/install.sh --public-key "..."`.
+- **Tailscale repo:** The installer detects Debian bullseye on Kali rolling. It installs Tailscale 1.104.7 and works. Ignore the bullseye name.
+- **OpenSSH messages:** You may see `ssh.service is a disabled or a static unit not running, not starting it`. The installer still enables SSH. Check with `sudo systemctl status ssh`.
+- **Bridge:** No double-click way on Kali yet. Run `cd ~/Muse-Desk/bridge && chmod +x start.sh && ./start.sh`, then open http://127.0.0.1:8765 in your browser.
+- **Terminal Chat:** Run `python3 muse.py` from the `terminal/` folder to open it. In Scoped mode, Muse can only read files in `/home/muse-agent/muse-workspace/`, not in your home folder. To chat in the terminal on Kali, copy `muse.py` to the workspace and run it there as `muse-agent`:
+  ```bash
+  sudo cp ~/Muse-Desk/terminal/muse.py /home/muse-agent/muse-workspace/
+  sudo chown muse-agent:muse-agent /home/muse-agent/muse-workspace/muse.py
+  sudo -u muse-agent python3 /home/muse-agent/muse-workspace/muse.py
+  ```
+
+---
+
 ## 🍎 macOS
 
 ### 1. Install from GitHub
@@ -414,13 +454,18 @@ cd Muse-Desk
 
 > Do not use `setup/` on Linux or macOS. That folder is Windows only. Use `scripts/unix/install.sh` below.
 
-1. Make the installer executable:
+1. Make the installer executable — **this step is required:**
    ```bash
    chmod +x scripts/unix/install.sh
    ```
+   GitHub clone does not keep the executable permission, so without this step you will get `command not found`.
 2. Run the installer with your Muse public key:
    ```bash
-   ./scripts/unix/install.sh --public-key "ssh-ed25519 AAAA... your-key-here"
+   sudo ./scripts/unix/install.sh --public-key "ssh-ed25519 AAAA... your-key-here"
+   ```
+   If you still get `command not found`, run it with bash instead — this works even without executable permission:
+   ```bash
+   sudo bash scripts/unix/install.sh --public-key "ssh-ed25519 AAAA... your-key-here"
    ```
    - Get the key first: see [Where do I get the Muse public key?](#-where-do-i-get-the-muse-public-key)
    - Ask Muse in chat: *"What is your SSH public key?"*
@@ -443,6 +488,13 @@ cd Muse-Desk
 - Workspace: `/Users/muse-agent/muse-workspace`
 
 #### ❗ Common errors — macOS
+
+- **"sudo: ./install.sh: command not found" / "sudo: ./scripts/unix/install.sh: command not found"**
+  - Cause: The file is there, but it is not executable. GitHub clone loses the executable permission.
+  - Fix: Run `chmod +x scripts/unix/install.sh` first, then run the installer again. Or run it with bash, which does not need executable permission:
+    ```bash
+    sudo bash scripts/unix/install.sh --public-key "ssh-ed25519 AAAA... your-key-here"
+    ```
 
 - **"Permission denied" when running `install.sh`**
   - Cause: The script is not executable, or sudo was not used.
