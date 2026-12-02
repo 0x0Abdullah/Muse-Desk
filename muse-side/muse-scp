@@ -1,0 +1,11 @@
+#!/usr/bin/env bash
+# muse-scp — scp to/from your laptop via Tailscale from the Muse VM.
+# Usage: ./muse-scp file.txt muse-agent@my-laptop:~/muse-workspace/
+#        ./muse-scp muse-agent@my-laptop:~/muse-workspace/out.txt ./
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec scp \
+  -i "${HOME}/.ssh/id_ed25519" \
+  -o StrictHostKeyChecking=accept-new \
+  -o ProxyCommand="python3 ${DIR}/tailscale-proxy.py %h %p" \
+  "$@"

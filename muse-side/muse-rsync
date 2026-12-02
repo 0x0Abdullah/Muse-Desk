@@ -1,0 +1,6 @@
+#!/usr/bin/env bash
+# muse-rsync — rsync a folder to/from your laptop via Tailscale.
+# Usage: ./muse-rsync -av ./project/ muse-agent@my-laptop:~/muse-workspace/project/
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec rsync -e "ssh -i ${HOME}/.ssh/id_ed25519 -o StrictHostKeyChecking=accept-new -o ProxyCommand=\"python3 ${DIR}/tailscale-proxy.py %h %p\"" "$@"

@@ -1,0 +1,9 @@
+{
+  "mode": "scoped",
+  "user": "muse-agent",
+  "allowed_folders": [
+    "/home/muse-agent/muse-workspace"
+  ],
+  "muse_public_key": "",
+  "tailscale_name": ""
+}

@@ -1,0 +1,14 @@
+# Never commit keys
+*.pem
+id_ed25519
+id_rsa
+*.key
+authorized_keys
+*authorized_keys*
+
+# Local test artefacts
+*.bak-*
+*.log
+.DS_Store
+__pycache__/
+*.pyc

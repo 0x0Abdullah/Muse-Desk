@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# muse-ssh — SSH to your laptop via Tailscale from the Muse VM.
+# Usage: ./muse-ssh muse-agent@my-laptop [ssh args...]
+#        ./muse-ssh muse-agent@my-laptop ls -la ~/muse-workspace
+# Requires: tailscale-proxy.py in the same directory, ~/.ssh/id_ed25519,
+# and the Muse device joined to your tailnet (tailscale up, approved).
+set -euo pipefail
+DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+exec ssh \
+  -i "${HOME}/.ssh/id_ed25519" \
+  -o StrictHostKeyChecking=accept-new \
+  -o ProxyCommand="python3 ${DIR}/tailscale-proxy.py %h %p" \
+  "$@"

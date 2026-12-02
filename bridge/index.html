@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Bridge</title>
+<style>
+  :root { --bg:#0b0f1a; --card:#121826; --card2:#1a2238; --text:#eef2ff; --muted:#9aa7c7; --border:#26314f; --accent:#7c3aed; --accent2:#06b6d4; --green:#22c55e; --red:#ef4444; --amber:#f59e0b; --inputbg:#0b1220; --statbg:rgba(255,255,255,.04); }
+  /* Theme: Dark (default) - purple/cyan on deep navy */
+  body.theme-dark { color-scheme: dark; --bg:#0b0f1a; --card:#121826; --card2:#1a2238; --text:#eef2ff; --muted:#9aa7c7; --border:#26314f; --accent:#7c3aed; --accent2:#06b6d4; --inputbg:#0b1220; --statbg:rgba(255,255,255,.04); }
+  /* Theme: Light Clean - white, soft grey, blue accent, dark text for contrast */
+  body.theme-light { color-scheme: light; --bg:#f8fafc; --card:#ffffff; --card2:#ffffff; --text:#0f172a; --muted:#64748b; --border:#e2e8f0; --accent:#2563eb; --accent2:#0284c7; --inputbg:#f1f5f9; --statbg:#f1f5f9; }
+  /* Theme: Neon Cyber - black, neon green, monospace feel */
+  body.theme-neon { color-scheme: dark; --bg:#000000; --card:#001100; --card2:#001a00; --text:#00ff88; --muted:#00cc66; --border:#00ff88; --accent:#00ff88; --accent2:#00ccff; --inputbg:#000000; --statbg:rgba(0,255,136,.06); }
+  /* Theme: Glass - FIXED colours. Deep sunset background (dark purple to burnt orange),
+     frosted glass cards with white text, amber accent. White on light pink was unreadable,
+     so the background is now dark, cards are translucent white on dark, text is white. */
+  body.theme-glass { color-scheme: dark; --bg:#1a0b2e; --card:rgba(255,255,255,.14); --card2:rgba(255,255,255,.10); --text:#ffffff; --muted:#ffe4d6; --border:rgba(255,255,255,.35); --accent:#fbbf24; --accent2:#fb7185; --inputbg:rgba(0,0,0,.35); --statbg:rgba(255,255,255,.18); }
+  body.theme-glass { background: linear-gradient(135deg, #1a0b2e 0%, #7c2d12 55%, #9d174d 100%) fixed; }
+  /* Theme: Bento - warm cream, chunky tiles, amber accent, dark text */
+  body.theme-bento { color-scheme: light; --bg:#fffbe6; --card:#ffffff; --card2:#fff7d6; --text:#1f2937; --muted:#92400e; --border:#f59e0b; --accent:#f59e0b; --accent2:#d97706; --inputbg:#fffbe6; --statbg:#fef3c7; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 0; line-height: 1.5; background: radial-gradient(1200px 600px at 20% -10%, #2a1a5e 0%, transparent 60%), radial-gradient(900px 500px at 90% 0%, #0e3a4d 0%, transparent 55%), var(--bg); color: var(--text); min-height: 100vh; }
+  body.theme-light { background: var(--bg); }
+  body.theme-neon { background: var(--bg); font-family: ui-monospace, Menlo, Consolas, monospace; }
+  body.theme-bento { background: var(--bg); }
+  .theme-btn { padding: 7px 11px !important; font-size: 13px !important; border-radius: 999px !important; }
+  .theme-btn.active { outline: 2px solid var(--accent2); outline-offset: 2px; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 28px 20px 40px; }
+  header { display: flex; gap: 16px; align-items: center; margin-bottom: 20px; }
+  .logo { width: 56px; height: 56px; border-radius: 16px; background: linear-gradient(135deg, var(--accent), var(--accent2)); display: flex; align-items: center; justify-content: center; font-size: 28px; font-weight: 800; box-shadow: 0 8px 30px rgba(124,58,237,.45); flex-shrink: 0; }
+  h1 { font-size: 30px; margin: 0; letter-spacing: -0.5px; }
+  p.sub { color: var(--muted); margin: 4px 0 0; font-size: 15px; }
+  .card { background: linear-gradient(180deg, var(--card), var(--card2)); border: 1px solid var(--border); border-radius: 20px; padding: 20px; margin-bottom: 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+  body.theme-glass .card { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); box-shadow: 0 10px 30px rgba(0,0,0,.4); }
+  body.theme-light .card { box-shadow: 0 4px 20px rgba(0,0,0,.06); }
+  body.theme-bento .card { border-width: 2px; border-radius: 22px; }
+  .card h2 { font-size: 18px; margin: 0 0 10px; display: flex; align-items: center; gap: 8px; }
+  .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; border: 1px solid; }
+  .pill.on { background: rgba(34,197,94,.15); border-color: var(--green); color: #86efac; }
+  .pill.off { background: rgba(239,68,68,.15); border-color: var(--red); color: #fca5a5; }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; display: inline-block; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+  .stat { background: var(--statbg); border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+  .stat b { display: block; font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .5px; }
+  .stat span { font-size: 16px; font-weight: 700; }
+  .stat small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+  table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+  td { padding: 8px 4px; border-bottom: 1px solid var(--border); }
+  td:first-child { color: var(--muted); width: 42%; }
+  input[type=text], textarea { width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 12px; font: inherit; background: var(--inputbg); color: var(--text); }
+  textarea { min-height: 70px; }
+  button { padding: 11px 16px; border-radius: 12px; border: 1px solid #444; background: linear-gradient(135deg, var(--accent), #5b21b6); color: #fff; cursor: pointer; font: inherit; font-weight: 700; }
+  button:hover { filter: brightness(1.15); }
+  button.secondary { background: rgba(255,255,255,.07); color: var(--text); border-color: var(--border); }
+  button.danger { background: linear-gradient(135deg, #dc2626, #991b1b); border-color: #dc2626; }
+  button:disabled { opacity: .5; cursor: default; }
+  code, pre { background: var(--inputbg); padding: 3px 7px; border-radius: 8px; overflow-wrap: anywhere; border: 1px solid var(--border); }
+  pre { padding: 14px; white-space: pre-wrap; font-size: 13px; }
+  small { color: var(--muted); }
+  .folder { display: flex; justify-content: space-between; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--border); align-items: center; }
+  .chip { display: inline-block; padding: 6px 10px; border-radius: 999px; background: rgba(6,182,212,.15); border: 1px solid var(--accent2); font-size: 13px; margin: 2px; }
+  #msg { min-height: 22px; margin: 8px 0; font-weight: 700; color: #86efac; }
+  .bubble { max-width: 85%; padding: 10px 14px; border-radius: 14px; margin: 8px 0; }
+  .bubble.me { background: rgba(124,58,237,.25); border: 1px solid var(--accent); margin-left: auto; text-align: right; }
+  .bubble.muse { background: rgba(6,182,212,.15); border: 1px solid var(--accent2); }
+  @media (max-width: 600px) { h1 { font-size: 24px; } .wrap { padding: 18px 14px 30px; } }
+</style>
+</head>
+<body class="theme-dark">
+<div class="wrap">
+<div class="card" style="padding:14px 16px">
+  <div class="row" style="justify-content:space-between">
+    <a href="/setup" style="color:var(--accent2);font-weight:700">Setup Wizard — first time? Start here</a>
+    <strong>Theme:</strong>
+    <div class="row">
+      <button class="secondary theme-btn" data-theme="dark" onclick="setTheme('dark')">Dark</button>
+      <button class="secondary theme-btn" data-theme="light" onclick="setTheme('light')">Light Clean</button>
+      <button class="secondary theme-btn" data-theme="neon" onclick="setTheme('neon')">Neon Cyber</button>
+      <button class="secondary theme-btn" data-theme="glass" onclick="setTheme('glass')">Sunset Glass</button>
+      <button class="secondary theme-btn" data-theme="bento" onclick="setTheme('bento')">Playful Bento</button>
+    </div>
+  </div>
+  <small id="themeMsg">Glass theme fixed: deep sunset background, white text on frosted glass, amber accent — no more white-on-light-pink.</small>
+</div>
+<header>
+  <div class="logo">M</div>
+  <div>
+    <h1>Muse Bridge</h1>
+    <p class="sub">Your laptop, connected to Muse — beautifully.</p>
+  </div>
+  <div style="margin-left:auto;text-align:right">
+    <span id="accessPill" class="pill off"><span class="dot"></span>Checking...</span>
+  </div>
+</header>
+
+<div class="card">
+  <h2>Status</h2>
+  <div class="row">
+    <button class="secondary" onclick="refresh()">Refresh</button>
+    <button class="secondary" onclick="copyIP()">Copy Tailscale IP</button>
+    <button class="secondary" onclick="openAdmin()">Tailscale Admin</button>
+  </div>
+  <div class="stats" id="stats"></div>
+  <table id="statusTable"><tr><td>Loading...</td><td></td></tr></table>
+  <small>Access is ON only when Tailscale is connected, SSH is running, the muse-agent user exists, and a key is installed.</small>
+</div>
+
+<div class="card">
+  <h2>Scope — what Muse can touch</h2>
+  <p style="color:var(--muted);margin:0 0 10px" id="scopeSummary">Loading scope...</p>
+  <div id="scopeChips" style="margin-bottom:12px"></div>
+  <div class="row">
+    <button class="secondary" onclick="setScope('workspace-only')">Workspace only</button>
+    <button class="secondary" onclick="setScope('workspace-desktop')">Workspace + Desktop</button>
+    <button class="secondary" onclick="setScope('workspace-projects')">Workspace + Projects</button>
+    <button class="secondary" onclick="setScope('full')">Full access</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <small>Scoped = only the folders below, read + write. Everything else = no access.<br>Full = your own user account, everything it can do. Use Full only when you need it.</small>
+  </div>
+</div>
+
+<div class="card">
+  <h2>Quick actions</h2>
+  <div class="row">
+    <button onclick="openWorkspace()">Open workspace</button>
+    <button class="secondary" onclick="restartSSH()">Restart SSH</button>
+    <button class="secondary" onclick="testChat()">Test Terminal Chat</button>
+    <button class="secondary" onclick="showTerminal()">Terminal Chat</button>
+  </div>
+  <div class="row" style="margin-top:12px">
+    <strong>Mode:</strong>
+    <button class="secondary" id="modeScoped" onclick="setMode('scoped')">Scoped</button>
+    <button class="secondary" id="modeFull" onclick="setMode('full')">Full</button>
+    <small id="modeMsg">Scoped = muse-agent only. Full = your own user, everything it can do.</small>
+  </div>
+  <pre id="actionOut" hidden></pre>
+</div>
+
+<div class="card">
+  <h2>Terminal Chat</h2>
+  <p style="color:var(--muted);margin:0 0 10px">Chat with Muse in cmd. Type <code>muse</code> in cmd. Last messages show here.</p>
+  <div id="chatBubbles">
+    <div class="bubble muse"><b>Muse:</b> Hi, I am Muse. Ask me anything in this terminal.</div>
+    <div class="bubble me"><b>Me:</b> hello</div>
+    <div class="bubble muse"><b>Muse:</b> Hi, yes I can hear you in the terminal.</div>
+  </div>
+  <pre id="chatPreview" hidden></pre>
+  <div class="row" style="margin-top:10px">
+    <button class="secondary" onclick="testChat()">Refresh chat</button>
+    <button class="secondary" onclick="copyChatPath()">Copy chat file path</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>1. Your Muse public key</h2>
+  <p style="color:var(--muted)">Ask Muse in chat: "What is your SSH public key?" Paste the line starting with <code>ssh-ed25519</code> here. Never paste a private key.</p>
+  <textarea id="pubkey" placeholder="ssh-ed25519 AAAA... muse"></textarea>
+  <div class="row" style="margin-top:10px">
+    <input type="text" id="tsname" placeholder="Laptop Tailscale name, e.g. my-laptop" style="flex:1">
+    <button onclick="saveConfig()">Save key</button>
+    <button class="secondary" onclick="getCommand()">Show installer command</button>
+    <button class="secondary" onclick="copyKey()">Copy key</button>
+    <button class="secondary" onclick="clearKey()">Clear key</button>
+  </div>
+  <div id="msg"></div>
+  <pre id="cmd" hidden></pre>
+  <small>Bridge never runs the installer itself. Copy the command above and run it as Administrator / sudo in a terminal, so you can read it first.</small>
+</div>
+
+<div class="card">
+  <h2>2. Folders Muse may touch</h2>
+  <p style="color:var(--muted)">Muse should only work inside these folders. Default is the scoped workspace.</p>
+  <div id="folders"></div>
+  <div class="row" style="margin-top:12px">
+    <input type="text" id="newFolder" placeholder="/path/to/folder  or  C:\path\to\folder" style="flex:1">
+    <button class="secondary" onclick="addFolder()">Add folder</button>
+    <button class="secondary" onclick="openFolder(document.getElementById('newFolder').value)">Open folder</button>
+  </div>
+  <div class="row" style="margin-top:10px">
+    <small>Quick add:</small>
+    <button class="secondary" onclick="quickAdd('E:\\Desktop')">E:\Desktop</button>
+    <button class="secondary" onclick="quickAdd('E:\\Desktop')">E:\Desktop</button>
+    <button class="secondary" onclick="quickAdd('C:\\Users\\YourName\\Muse-Desk')">Muse-Desk</button>
+  </div>
+</div>
+
+<div class="card">
+  <h2>3. Revoke</h2>
+  <p style="color:var(--muted)">Stops Muse access on this computer. It runs the uninstaller in this repo, removes the muse-agent user and key. Also remove the <code>muse</code> device in Tailscale admin.</p>
+  <button class="danger" onclick="revoke()">Revoke access now</button>
+  <pre id="revokeOut" hidden></pre>
+</div>
+
+<div class="card">
+  <h2>Log</h2>
+  <pre id="log">-</pre>
+  <div class="row">
+    <button class="secondary" onclick="loadLog()">Reload log</button>
+    <button class="secondary" onclick="clearLog()">Clear log</button>
+  </div>
+</div>
+</div>
+
+<script>
+let lastStatus = {};
+function setTheme(name) {
+  document.body.className = 'theme-' + name;
+  try { localStorage.setItem('muse-bridge-theme', name); } catch(e) {}
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === name));
+  const msg = document.getElementById('themeMsg');
+  if (msg) msg.textContent = 'Theme: ' + name + ' — saved, it will stay like this next time you open Bridge.';
+}
+(function loadTheme() {
+  let t = 'dark';
+  try { t = localStorage.getItem('muse-bridge-theme') || 'dark'; } catch(e) {}
+  if (!['dark','light','neon','glass','bento'].includes(t)) t = 'dark';
+  document.body.className = 'theme-' + t;
+  document.addEventListener('DOMContentLoaded', () => {
+    document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === t));
+  });
+})();
+async function copyText(t) { try { await navigator.clipboard.writeText(t); document.getElementById('msg').textContent = 'Copied.'; } catch(e) { document.getElementById('msg').textContent = 'Copy failed - select and copy manually.'; } }
+async function copyIP() { if (lastStatus.tailscale_ip) copyText(lastStatus.tailscale_ip); }
+function openAdmin() { window.open('https://login.tailscale.com/admin/machines', '_blank'); }
+async function openWorkspace() { const f = lastStatus.workspace || ''; if (f) openFolder(f); }
+async function openFolder(folder) {
+  folder = (folder || '').trim(); if (!folder) return;
+  const r = await fetch('/api/open-folder', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({folder}) });
+  const d = await r.json(); showAction(d.ok ? 'Opened: ' + folder : 'Error: ' + (d.error || 'failed'));
+}
+async function restartSSH() {
+  const r = await fetch('/api/restart-ssh', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+  const d = await r.json(); showAction(d.ok ? 'SSH restarted.' : 'Error: ' + (d.error || '') + '\nManual: ' + (d.manual_command || '')); refresh();
+}
+async function testChat() {
+  const r = await fetch('/api/terminal-chat', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+  const d = await r.json();
+  document.getElementById('chatPreview').hidden = false;
+  document.getElementById('chatPreview').textContent = d.ok ? (d.path + '\n\n' + d.lines.join('\n')) : ('Error: ' + (d.error || 'failed'));
+}
+function showTerminal() { document.getElementById('chatPreview').hidden = false; document.getElementById('chatPreview').textContent = 'In cmd, type: muse\n\nThen type a question, press Enter. Muse answers in the terminal in ~5-10 seconds.'; testChat(); }
+function copyChatPath() { copyText('.muse-chat.txt in your user folder'); }
+async function setMode(mode) {
+  const r = await fetch('/api/mode', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({mode}) });
+  const d = await r.json(); document.getElementById('modeMsg').textContent = d.ok ? ('Mode set to ' + mode + '. ' + (d.note || '')) : ('Error: ' + (d.error || 'failed')); refresh();
+}
+async function setScope(preset) {
+  const r = await fetch('/api/scope', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({preset}) });
+  const d = await r.json();
+  if (d.ok) { document.getElementById('scopeSummary').textContent = d.summary; showScope(d.mode, d.allowed_folders); }
+  refresh();
+}
+function showScope(mode, folders) {
+  const el = document.getElementById('scopeSummary');
+  if (el) el.textContent = mode.charAt(0).toUpperCase() + mode.slice(1) + ' mode — Muse can read/write: ' + (folders || []).join(', ') + '. Everything else: ' + (mode === 'scoped' ? 'no access.' : 'full access as your user.');
+  const chips = document.getElementById('scopeChips');
+  if (chips) chips.innerHTML = (folders || []).map(f => `<span class="chip">${f}</span>`).join('');
+}
+async function copyKey() { const k = document.getElementById('pubkey').value.trim(); if (k) copyText(k); }
+async function clearKey() { document.getElementById('pubkey').value = ''; saveConfig(); }
+async function quickAdd(folder) { document.getElementById('newFolder').value = folder; addFolder(); }
+async function clearLog() { await fetch('/api/log/clear', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' }); loadLog(); }
+function showAction(t) { const el = document.getElementById('actionOut'); el.hidden = false; el.textContent = t; }
+async function refresh() {
+  const r = await fetch('/api/status');
+  const s = await r.json(); lastStatus = s;
+  const pill = document.getElementById('accessPill');
+  pill.innerHTML = '<span class="dot"></span>' + (s.access_on ? 'Access ON' : 'Access OFF');
+  pill.className = 'pill ' + (s.access_on ? 'on' : 'off');
+  const stats = [
+    ['Tailscale', s.tailscale_connected ? 'Connected' : 'Off', s.tailscale_ip || 'No IP yet'],
+    ['SSH', s.sshd_running ? 'Running' : 'Stopped', s.sshd_running ? 'Port 22' : 'Start it to connect'],
+    ['Muse device', s.muse_device_seen ? 'Seen' : 'Not seen', s.muse_device_seen ? 'muse is online' : 'Approve muse in Tailscale'],
+    ['Workspace', s.workspace_exists ? 'Ready' : 'Missing', s.workspace],
+  ];
+  document.getElementById('stats').innerHTML = stats.map(x => `<div class="stat"><b>${x[0]}</b><span>${x[1]}</span><small>${x[2]}</small></div>`).join('');
+  const rows = [
+    ['Computer', s.os + ' ' + s.os_version],
+    ['Mode', s.mode + ' - user ' + s.user],
+    ['Tailscale installed', s.tailscale_installed ? 'Yes' : 'No'],
+    ['Tailscale connected', s.tailscale_connected ? 'Yes - ' + s.tailscale_ip : 'No'],
+    ['Muse device seen', s.muse_device_seen ? 'Yes' : 'No / not yet approved'],
+    ['SSH running', s.sshd_running ? 'Yes' : 'No'],
+    ['Muse user exists', s.muse_user_exists ? 'Yes' : 'No'],
+    ['Key installed', s.key_installed ? 'Yes' : 'No'],
+    ['Workspace', s.workspace + (s.workspace_exists ? ' - exists' : ' - not created yet')],
+    ['Tailscale name', s.tailscale_name || '-'],
+  ];
+  document.getElementById('statusTable').innerHTML = rows.map(x => `<tr><td>${x[0]}</td><td>${x[1]}</td></tr>`).join('');
+  const cfg = await (await fetch('/api/config')).json();
+  showScope(cfg.mode || 'scoped', cfg.allowed_folders || []);
+  document.getElementById('pubkey').value = cfg.muse_public_key || '';
+  document.getElementById('tsname').value = cfg.tailscale_name || '';
+  document.getElementById('folders').innerHTML = (cfg.allowed_folders || []).map(f =>
+    `<div class="folder"><span><span class="chip">${f}</span></span><button class="secondary" onclick="removeFolder('${f.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">Remove</button></div>`).join('') || '<p>No folders yet.</p>';
+  loadLog();
+}
+async function loadLog() {
+  const r = await fetch('/api/log'); const d = await r.json();
+  document.getElementById('log').textContent = d.log || '-';
+}
+async function saveConfig() {
+  const body = { muse_public_key: document.getElementById('pubkey').value.trim(), tailscale_name: document.getElementById('tsname').value.trim() };
+  const r = await fetch('/api/config', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) });
+  const d = await r.json();
+  document.getElementById('msg').textContent = d.ok ? 'Saved.' : ('Error: ' + (d.error || 'failed'));
+  refresh();
+}
+async function getCommand() {
+  const r = await fetch('/api/installer-command', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+  const d = await r.json();
+  const el = document.getElementById('cmd'); el.hidden = false;
+  el.textContent = d.ok ? d.command + '\n\n' + d.note : ('Error: ' + d.error);
+}
+async function addFolder() {
+  const folder = document.getElementById('newFolder').value.trim(); if (!folder) return;
+  await fetch('/api/folders/add', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({folder}) });
+  document.getElementById('newFolder').value = ''; refresh();
+}
+async function removeFolder(folder) {
+  await fetch('/api/folders/remove', { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify({folder}) });
+  refresh();
+}
+async function revoke() {
+  if (!confirm('Revoke Muse access on this computer?')) return;
+  const r = await fetch('/api/revoke', { method: 'POST', headers: {'Content-Type':'application/json'}, body: '{}' });
+  const d = await r.json();
+  const el = document.getElementById('revokeOut'); el.hidden = false;
+  el.textContent = d.ok ? ('Revoked.\n' + (d.note || '') + '\n' + (d.output || '')) : ('Not revoked automatically: ' + (d.error || '') + '\nManual: ' + (d.manual_command || '') + '\n' + (d.output || ''));
+  refresh();
+}
+refresh();
+</script>
+</body>
+</html>

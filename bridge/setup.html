@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muse Bridge — Setup Wizard</title>
+<style>
+  body { font-family: system-ui, sans-serif; margin: 0; padding: 0; background: #0b0f1a; color: #eef2ff; min-height: 100vh; }
+  .wrap { max-width: 720px; margin: 0 auto; padding: 28px 20px; }
+  h1 { font-size: 28px; margin: 0 0 6px; }
+  p.sub { color: #9aa7c7; margin: 0 0 20px; }
+  .step { background: #121826; border: 1px solid #26314f; border-radius: 16px; padding: 18px; margin-bottom: 14px; }
+  .step h2 { font-size: 17px; margin: 0 0 8px; }
+  .step p { color: #9aa7c7; margin: 0 0 10px; }
+  button { padding: 11px 16px; border-radius: 12px; border: 1px solid #444; background: #7c3aed; color: #fff; cursor: pointer; font: inherit; font-weight: 700; }
+  button.secondary { background: rgba(255,255,255,.07); color: #eef2ff; border-color: #26314f; }
+  code { background: #0b1220; padding: 3px 7px; border-radius: 6px; }
+  .done { color: #86efac; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Setup Wizard</h1>
+<p class="sub">One-click setup, in 6 steps. About 10 minutes, most of it waiting for installs.</p>
+
+<div class="step"><h2>Step 1 — Get your Muse key</h2><p>Ask Muse in chat: "What is your SSH public key?" Copy the line starting with <code>ssh-ed25519</code>. Keep it ready, you will paste it in Step 3.</p></div>
+
+<div class="step"><h2>Step 2 — Double-click One-Click Setup</h2><p>In the kit folder, double-click <code>setup\OneClick-Setup.bat</code>. Click Yes when Windows asks for Admin. Do not run the old Install script, use this one.</p><button onclick="window.open('https://login.tailscale.com/admin/machines','_blank')">Open Tailscale Admin (for later)</button></div>
+
+<div class="step"><h2>Step 3 — Paste your key</h2><p>The setup will ask: "Muse public key". Paste the key from Step 1, press Enter. It checks it starts with <code>ssh-ed25519</code> and is not a private key.</p></div>
+
+<div class="step"><h2>Step 4 — Sign in to Tailscale</h2><p>Setup installs Tailscale if needed, then opens it. Sign in with your Tailscale account when it asks, then press Enter in the setup window to continue.</p></div>
+
+<div class="step"><h2>Step 5 — Approve Muse</h2><p>In Tailscale admin, approve the device named <code>muse</code> if it asks. Then tell Muse in chat your Tailscale IP, which the setup shows at the end.</p></div>
+
+<div class="step"><h2>Step 6 — Test</h2><p>Muse will test the connection. If it works, you will see <code>whoami</code> return your muse-agent user, and a test file in your workspace. Then type <code>muse</code> in cmd to chat in the terminal.</p><button class="secondary" onclick="location.href='/'">Back to Bridge</button></div>
+
+<p class="sub">If a step fails, the setup shows the exact error and what to do next. It never hides a failure. Log is in the setup window.</p>
+</div>
+</body>
+</html>
