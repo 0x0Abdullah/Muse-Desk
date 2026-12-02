@@ -26,6 +26,7 @@ If you searched for *how to connect Muse to my laptop*, *Muse remote access*, *M
 - [⌨️ Terminal Chat](#terminal-chat)
 - [🔒 Modes and Scope](#-modes-and-scope)
 - [↩️ Revoke Access](#revoke-access)
+- [🔑 Where do I get the Muse public key?](#-where-do-i-get-the-muse-public-key)
 - [🔐 Security](#-security)
 - [📁 Repository Structure](#-repository-structure)
 - [❓ Frequently Asked Questions](#-frequently-asked-questions)
@@ -82,6 +83,46 @@ If you searched for *how to connect Muse to my laptop*, *Muse remote access*, *M
 
 ---
 
+## 🔑 Where do I get the Muse public key?
+
+You need Muse's **public** key before setup. You get it from Muse itself, in chat. You do not need to create a key, find a file, or use a terminal.
+
+### Step by step
+
+1. Open Muse, in the app or on the web, and start a chat with Muse.
+2. Type this exact message:
+   ```
+   What is your SSH public key?
+   ```
+3. Muse will reply with one line, starting with `ssh-ed25519`, for example:
+   ```
+   ssh-ed25519 AAAA... hatch
+   ```
+4. Copy that **whole line**, from `ssh-ed25519` to the end. Paste it into the installer when it asks for the public key.
+
+### What is a public key, and what is not?
+
+- **Public key — safe to share.** This is the line above. It is the only key you ever paste into the installer. It lets your computer recognise Muse, it does not let anyone log in as you.
+- **Private key — never share.** Muse will never show you its private key, and you should never ask for it. If anyone asks you for a private key, do not share it.
+- **Your key is different from other people's keys.** Each Muse VM has its own key. Use the key from *your* Muse chat, not a key from a guide, a screenshot, or another person.
+
+### Which folder do I use? — read this first
+
+| Folder | Who is it for? | What do I do with it? |
+|--------|---------------|----------------------|
+| `setup/` | **Windows only** | Double-click `OneClick-Setup.bat`. Do not use on Linux or macOS. |
+| `scripts/windows/` | **Windows only** | Run `Install-Muse-Desk.ps1` in PowerShell as Administrator. |
+| `scripts/unix/` | **Linux and macOS only** | Run `install.sh` in Terminal with `sudo`. Do not use on Windows. |
+| `muse-side/` | **Muse only — ignore it** | These are the files Muse uses in its own VM to connect back to you. Do not run, install, or open anything in this folder on your computer. |
+| `bridge/` | **Your computer** | Double-click `start.bat` (Windows) or run `start.sh` (Linux / macOS) to open the control panel. |
+| `terminal/` | **Windows only** | Copy `muse.ps1` + `muse.bat` to your user folder, type `muse` in cmd. |
+
+- If you are on **Linux or macOS, ignore `setup/` and `scripts/windows/` completely.**
+- If you are on **Windows, ignore `scripts/unix/` completely.**
+- **Everyone ignores `muse-side/`.** That folder is not an installer.
+
+---
+
 ## 🪟 Windows
 
 ### 1. Install from GitHub
@@ -113,6 +154,7 @@ cd Muse-Desk
 1. Double-click `setup\OneClick-Setup.bat`
 2. Click **Yes** when Windows asks for Administrator rights
 3. Paste your Muse public key when asked
+   - Get the key first: see [Where do I get the Muse public key?](#-where-do-i-get-the-muse-public-key)
    - Ask Muse in chat: *"What is your SSH public key?"*
    - Copy the full line starting with `ssh-ed25519`
    - Never paste a private key
@@ -253,6 +295,8 @@ cd Muse-Desk
 
 **Manual Setup (Terminal with sudo)**
 
+> Do not use `setup/` on Linux or macOS. That folder is Windows only. Use `scripts/unix/install.sh` below.
+
 1. Make the installer executable:
    ```bash
    chmod +x scripts/unix/install.sh
@@ -261,6 +305,7 @@ cd Muse-Desk
    ```bash
    ./scripts/unix/install.sh --public-key "ssh-ed25519 AAAA... your-key-here"
    ```
+   - Get the key first: see [Where do I get the Muse public key?](#-where-do-i-get-the-muse-public-key)
    - Ask Muse in chat: *"What is your SSH public key?"*
    - Copy the full line starting with `ssh-ed25519`
    - Never paste a private key
@@ -367,6 +412,8 @@ cd Muse-Desk
 
 **Manual Setup (Terminal with sudo)**
 
+> Do not use `setup/` on Linux or macOS. That folder is Windows only. Use `scripts/unix/install.sh` below.
+
 1. Make the installer executable:
    ```bash
    chmod +x scripts/unix/install.sh
@@ -375,6 +422,7 @@ cd Muse-Desk
    ```bash
    ./scripts/unix/install.sh --public-key "ssh-ed25519 AAAA... your-key-here"
    ```
+   - Get the key first: see [Where do I get the Muse public key?](#-where-do-i-get-the-muse-public-key)
    - Ask Muse in chat: *"What is your SSH public key?"*
    - Copy the full line starting with `ssh-ed25519`
    - Never paste a private key
@@ -533,7 +581,7 @@ Then, in [Tailscale Admin](https://login.tailscale.com/admin/machines), remove t
 ├── README.md
 ├── SECURITY.md
 ├── LICENSE
-├── setup/
+├── setup/                     # Windows only — One-Click Setup, ignore on Linux / macOS
 │   ├── OneClick-Setup.bat
 │   └── OneClick-Setup.ps1
 ├── scripts/
@@ -541,7 +589,7 @@ Then, in [Tailscale Admin](https://login.tailscale.com/admin/machines), remove t
 │   └── unix/
 ├── bridge/
 ├── terminal/
-├── muse-side/
+├── muse-side/                 # Muse only — ignore it on your computer, do not run anything here
 └── docs/
 ```
 
@@ -570,7 +618,7 @@ Then, in [Tailscale Admin](https://login.tailscale.com/admin/machines), remove t
 **Do I need to open ports or use a public IP?**
 - No. Muse-Desk uses Tailscale only. No port forwarding, no public IP, no router changes.
 
-## ❤️ Thank you
+## 🙏 Thank you
 
 Thank you for using Muse-Desk. If you liked it, please ⭐ **star this repo on GitHub** — it helps other people find it.
 
