@@ -570,7 +570,7 @@ Then, in [Tailscale Admin](https://login.tailscale.com/admin/machines), remove t
 **Do I need to open ports or use a public IP?**
 - No. Muse-Desk uses Tailscale only. No port forwarding, no public IP, no router changes.
 
-## 🙏 Thank you
+## ❤️ Thank you
 
 Thank you for using Muse-Desk. If you liked it, please ⭐ **star this repo on GitHub** — it helps other people find it.
 
