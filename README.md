@@ -94,17 +94,17 @@ If you searched for *how to connect Muse to my laptop*, *Muse remote access*, *M
 
 **Option B — Git Clone (PowerShell)**
 ```powershell
-git clone https://github.com/<your-username>/Muse-Desk.git
+git clone https://github.com/0x0Abdullah/Muse-Desk.git
 cd Muse-Desk
 ```
 
 **Option C — Git Clone (Command Prompt)**
 ```cmd
-git clone https://github.com/<your-username>/Muse-Desk.git
+git clone https://github.com/0x0Abdullah/Muse-Desk.git
 cd Muse-Desk
 ```
 
-> Replace `<your-username>` with the GitHub username that owns the repository.
+> Repository owner: `0x0Abdullah`.
 
 ### 2. Set up
 
@@ -237,7 +237,7 @@ muse
 
 **Option A — Git Clone (Terminal)**
 ```bash
-git clone https://github.com/<your-username>/Muse-Desk.git
+git clone https://github.com/0x0Abdullah/Muse-Desk.git
 cd Muse-Desk
 ```
 
@@ -247,7 +247,7 @@ cd Muse-Desk
 - Extract it to your home folder, for example: `~/Muse-Desk`
 - Then: `cd ~/Muse-Desk`
 
-> Replace `<your-username>` with the GitHub username that owns the repository.
+> Repository owner: `0x0Abdullah`.
 
 ### 2. Set up
 
@@ -351,7 +351,7 @@ tailscale status
 
 **Option A — Git Clone (Terminal)**
 ```bash
-git clone https://github.com/<your-username>/Muse-Desk.git
+git clone https://github.com/0x0Abdullah/Muse-Desk.git
 cd Muse-Desk
 ```
 
@@ -361,7 +361,7 @@ cd Muse-Desk
 - Extract it to your home folder, for example: `~/Muse-Desk`
 - Then: `cd ~/Muse-Desk`
 
-> Replace `<your-username>` with the GitHub username that owns the repository.
+> Repository owner: `0x0Abdullah`.
 
 ### 2. Set up
 
